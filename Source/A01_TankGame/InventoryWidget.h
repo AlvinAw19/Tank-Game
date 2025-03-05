@@ -48,6 +48,8 @@ public:
 	UPROPERTY()
 	AA01_TankGamePlayerPawn* Owner;
 
+	void RefreshInventory(TArray<UItemObject*> Items);
+
 protected:
 	virtual void NativeConstruct() override;
 

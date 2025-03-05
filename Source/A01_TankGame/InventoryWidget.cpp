@@ -3,9 +3,26 @@
 
 #include "InventoryWidget.h"
 #include "A01_TankGamePlayerPawn.h"
+#include "AnimationEditorViewportClient.h"
 #include "ItemButtonWidget.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/Button.h"
+
+void UInventoryWidget::RefreshInventory(TArray<UItemObject*> Items)
+{
+	for (UItemButtonWidget* Btn: ButtonList)
+	{
+		Btn -> UpdateItemIcon(*ImageMap.Find("None"));
+	}
+	for (int i = 0; i < Items.Num(); i++)
+	{
+		if (i > ButtonList.Num() -1)
+		{
+			return;
+		}
+		ButtonList[i]->UpdateItemIcon(*ImageMap.Find(Items[i]->GetName()));
+	}
+}
 
 void UInventoryWidget::NativeConstruct()
 {
@@ -48,6 +65,18 @@ void UInventoryWidget::OnButtonWasClicked(UItemButtonWidget* Button)
 	SelectedItemIndex = ButtonList.Find(Button);
 	
 	UE_LOG(LogTemp, Warning, TEXT("Button %s, Index %d"), *Button->GetName(), SelectedItemIndex);
+
+	UItemObject* SelectedItem = Owner -> GetItemAtIndex(SelectedItemIndex);
+	if (SelectedItem)
+	{
+		ItemNameTextBlock -> SetText(FText::FromString(SelectedItem->GetName()));
+		ItemDescriptionTextBlock -> SetText(FText::FromString(SelectedItem -> GetDescription()));
+	}
+
+	Owner -> DeleteItemAtIndex(SelectedItemIndex);
+	ItemNameTextBlock -> SetText(FText::FromString("No Item Selected"));
+	ItemDescriptionTextBlock->SetText(FText::FromString("No Item Selected"));
+	
 }
 
 void UInventoryWidget::OnUseButtonClicked()

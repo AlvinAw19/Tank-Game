@@ -22,6 +22,52 @@ AA01_TankGamePlayerPawn::AA01_TankGamePlayerPawn()
 
 }
 
+UItemObject* AA01_TankGamePlayerPawn::GetItemAtIndex(int32 Index)
+{
+	if (Index >= InventoryItems.Num() || Index < 0)
+	{
+		return nullptr;
+	}
+	return InventoryItems[Index];
+}
+
+
+
+void AA01_TankGamePlayerPawn::DeleteItemAtIndex(int32 Index){
+	if (Index >= InventoryItems.Num() || Index < 0 ){
+		return;
+}
+	InventoryItems.RemoveAt(Index);
+	InventoryWidget -> RefreshInventory(InventoryItems);
+}
+
+void AA01_TankGamePlayerPawn::CreateDefaultItems()
+{
+	UItemObject* TempItem;
+
+	TempItem = NewObject<UItemObject>();
+	TempItem -> SetName("Health");
+	TempItem -> SetDescription("A potion to recover lost health");
+	InventoryItems.Add(TempItem);
+
+	TempItem = NewObject<UItemObject>();
+	TempItem -> SetName("Speed");
+	TempItem -> SetDescription("Makes you faster for 10 seconds");
+	InventoryItems.Add(TempItem);
+
+	TempItem = NewObject<UItemObject>();
+	TempItem -> SetName("Shrink");
+	TempItem -> SetDescription("Makes you shrink for 10 seconds");
+	InventoryItems.Add(TempItem);
+
+	TempItem = NewObject<UItemObject>();
+	TempItem -> SetName("Freeze");
+	TempItem -> SetDescription("Makes you freeze time for 10 seconds");
+	InventoryItems.Add(TempItem);
+
+	InventoryWidget -> RefreshInventory(InventoryItems);
+}
+
 // Called when the game starts or when spawned
 void AA01_TankGamePlayerPawn::BeginPlay()
 {
@@ -41,6 +87,7 @@ void AA01_TankGamePlayerPawn::BeginPlay()
 			InventoryWidget->AddToViewport();
 			InventoryWidget->Owner = this; 
 		}
+		CreateDefaultItems();
 	}
 }
 

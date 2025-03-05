@@ -1,7 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
-
+#include "ItemObject.h"
 #include "CoreMinimal.h"
 #include "Camera/CameraComponent.h"
 #include "GameFramework/Pawn.h"
@@ -11,6 +11,8 @@
 #include "InputActionValue.h"
 #include "InventoryWidget.h"
 #include "A01_TankGamePlayerPawn.generated.h"
+
+
 
 UCLASS()
 class A01_TANKGAME_API AA01_TankGamePlayerPawn : public APawn
@@ -39,9 +41,16 @@ public:
 	UPROPERTY()
 	UInventoryWidget* InventoryWidget;
 
+	UItemObject* GetItemAtIndex(int32 Index);
+	void DeleteItemAtIndex(int32 Index);
+
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
+
+	void CreateDefaultItems();
+	UPROPERTY()
+		TArray<UItemObject*> InventoryItems;
 
 public:	
 	// Called every frame
