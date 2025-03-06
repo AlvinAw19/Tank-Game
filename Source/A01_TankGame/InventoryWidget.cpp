@@ -72,19 +72,22 @@ void UInventoryWidget::OnButtonWasClicked(UItemButtonWidget* Button)
 		ItemNameTextBlock -> SetText(FText::FromString(SelectedItem->GetName()));
 		ItemDescriptionTextBlock -> SetText(FText::FromString(SelectedItem -> GetDescription()));
 	}
-
-	Owner -> DeleteItemAtIndex(SelectedItemIndex);
-	ItemNameTextBlock -> SetText(FText::FromString("No Item Selected"));
-	ItemDescriptionTextBlock->SetText(FText::FromString("No Item Selected"));
 	
 }
 
 void UInventoryWidget::OnUseButtonClicked()
 {
-	
+	UItemObject* SelectedItem = Owner -> GetItemAtIndex(SelectedItemIndex);
+	if (SelectedItem)
+	{
+		ItemNameTextBlock -> SetText(FText::FromString(SelectedItem->GetName()));
+		ItemDescriptionTextBlock -> SetText(FText::FromString(SelectedItem -> GetDescription()));
+	}
 }
 
 void UInventoryWidget::OnDeleteButtonClicked()
 {
-
+	Owner -> DeleteItemAtIndex(SelectedItemIndex);
+	ItemNameTextBlock -> SetText(FText::FromString("No Item Selected"));
+	ItemDescriptionTextBlock -> SetText(FText::FromString("No Item Selected"));
 }
