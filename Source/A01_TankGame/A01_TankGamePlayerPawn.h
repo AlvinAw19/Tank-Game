@@ -43,6 +43,24 @@ public:
 
 	UItemObject* GetItemAtIndex(int32 Index);
 	void DeleteItemAtIndex(int32 Index);
+	
+	UPROPERTY(EditAnywhere)
+	UInputAction* MoveAction;
+	UPROPERTY(EditAnywhere)
+	UInputAction* InventoryAction;
+
+	bool bIsInventoryOpen;
+	FVector MovementAxis;
+
+	UPROPERTY(EditAnywhere)
+	float TankSpeed;
+
+	UFUNCTION()
+		void Move(const FInputActionValue& Value);
+	UFUNCTION()
+		void MoveEnd();
+	UFUNCTION()
+		void ToggleInventory();
 
 protected:
 	// Called when the game starts or when spawned

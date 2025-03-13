@@ -20,6 +20,7 @@ AA01_TankGamePlayerPawn::AA01_TankGamePlayerPawn()
 	FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName); // Attach the camera to the end of the boom and let the boom adjust to match the controller orientation
 	FollowCamera->bUsePawnControlRotation = false; // Camera does not rotate relative to arm
 
+	bIsInventoryOpen = false;
 }
 
 UItemObject* AA01_TankGamePlayerPawn::GetItemAtIndex(int32 Index)
@@ -65,7 +66,39 @@ void AA01_TankGamePlayerPawn::CreateDefaultItems()
 	TempItem -> SetDescription("Makes you freeze time for 10 seconds");
 	InventoryItems.Add(TempItem);
 
-	InventoryWidget -> RefreshInventory(InventoryItems);
+	// InventoryWidget -> RefreshInventory(InventoryItems);
+}
+
+void AA01_TankGamePlayerPawn::Move(const FInputActionValue& Value)
+{
+	FVector2D InputAxis = Value.Get<FVector2D>();
+	MovementAxis = FVector(InputAxis.X, InputAxis.Y, 0);
+}
+
+void AA01_TankGamePlayerPawn::MoveEnd()
+{
+	MovementAxis = FVector::Zero();
+}
+
+void AA01_TankGamePlayerPawn::ToggleInventory()
+{
+	APlayerController* PlayerController = Cast<APlayerController>(Controller);
+	if (!PlayerController)
+		return;
+	if (bIsInventoryOpen)
+	{
+		PlayerController -> SetInputMode(FInputModeGameOnly());
+		InventoryWidget -> RemoveFromParent();
+		PlayerController -> bShowMouseCursor = false; 
+	}
+	else
+	{
+		InventoryWidget -> AddToViewport();
+		InventoryWidget -> RefreshInventory(InventoryItems);
+		PlayerController -> SetInputMode(FInputModeGameAndUI());
+		PlayerController -> bShowMouseCursor = true;
+	}
+	bIsInventoryOpen = !bIsInventoryOpen;
 }
 
 // Called when the game starts or when spawned
@@ -84,7 +117,7 @@ void AA01_TankGamePlayerPawn::BeginPlay()
 		if (InventoryWidgetClass)
 		{
 			InventoryWidget = CreateWidget<UInventoryWidget>(PlayerController, InventoryWidgetClass);
-			InventoryWidget->AddToViewport();
+			// InventoryWidget->AddToViewport();
 			InventoryWidget->Owner = this; 
 		}
 		CreateDefaultItems();
@@ -95,11 +128,26 @@ void AA01_TankGamePlayerPawn::BeginPlay()
 void AA01_TankGamePlayerPawn::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+	if (MovementAxis.Size() > 0)
+	{
+		FVector MovementAmount = MovementAxis;
+		MovementAmount.Normalize();
+		MovementAmount *= TankSpeed * DeltaTime;
+
+		SetActorLocation(MovementAmount + GetActorLocation());
+	}
 }
 
 // Called to bind functionality to input
 void AA01_TankGamePlayerPawn::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
+	if (UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent))
+	{
+		EnhancedInputComponent -> BindAction(MoveAction, ETriggerEvent::Triggered, this, &AA01_TankGamePlayerPawn::Move);
+		EnhancedInputComponent -> BindAction(MoveAction, ETriggerEvent::Completed, this, &AA01_TankGamePlayerPawn::MoveEnd);
+		EnhancedInputComponent -> BindAction(InventoryAction, ETriggerEvent::Started, this, &AA01_TankGamePlayerPawn::ToggleInventory);
+	}
+		
 }
 
