@@ -83,6 +83,8 @@ void UInventoryWidget::OnUseButtonClicked()
 		ItemNameTextBlock -> SetText(FText::FromString(SelectedItem->GetName()));
 		ItemDescriptionTextBlock -> SetText(FText::FromString(SelectedItem -> GetDescription()));
 	}
+	Owner->UseItem(SelectedItemIndex);
+	SelectedItemIndex = -1;
 }
 
 void UInventoryWidget::OnDeleteButtonClicked()

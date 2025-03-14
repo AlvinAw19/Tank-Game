@@ -1,6 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
+
 #include "ItemObject.h"
 #include "CoreMinimal.h"
 #include "Camera/CameraComponent.h"
@@ -54,6 +55,10 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	float TankSpeed;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Inventory")
+	class UInventoryActorComponent* InventoryComponent; 
+	
 
 	UFUNCTION()
 		void Move(const FInputActionValue& Value);
@@ -61,6 +66,8 @@ public:
 		void MoveEnd();
 	UFUNCTION()
 		void ToggleInventory();
+	UFUNCTION()
+		bool AddItem(UItemObject* NewItem);
 
 	UPROPERTY(EditAnywhere, Category = "Tank Meshes")
 		UStaticMeshComponent* TankBody;
@@ -92,8 +99,8 @@ protected:
 	virtual void BeginPlay() override;
 
 	void CreateDefaultItems();
-	UPROPERTY()
-		TArray<UItemObject*> InventoryItems;
+	// UPROPERTY()
+	// 	TArray<UItemObject*> InventoryItems;
 
 public:	
 	// Called every frame
@@ -106,5 +113,7 @@ public:
 	FORCEINLINE USpringArmComponent* GetCameraBoom() const { return CameraBoom; }
 	/** Returns FollowCamera subobject **/
 	FORCEINLINE UCameraComponent* GetFollowCamera() const { return FollowCamera; }
+
+	void UseItem(int32 Index);
 
 };
