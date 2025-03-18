@@ -17,10 +17,12 @@ USpeedBoostItem::USpeedBoostItem()
 void USpeedBoostItem::UseItem(AA01_TankGamePlayerPawn* Character)
 {
 	Super::UseItem(Character);
-	if(Character) {
-     AffectedCharacter = Character;
-     AffectedCharacter->TankSpeed += SpeedBoostAmount;
-     Character->GetWorld()->GetTimerManager().SetTimer(BoostTimer, this, &USpeedBoostItem::OnSpeedBoostEnd, SpeedBoostDuration, false);
+	if (Character && Character->hasAbility == false)
+	{
+		Character->hasAbility = true;
+		AffectedCharacter = Character;
+		AffectedCharacter->TankSpeed += SpeedBoostAmount;
+		Character->GetWorld()->GetTimerManager().SetTimer(BoostTimer, this, &USpeedBoostItem::OnSpeedBoostEnd, SpeedBoostDuration, false);
     }
 
 }
@@ -28,6 +30,7 @@ void USpeedBoostItem::UseItem(AA01_TankGamePlayerPawn* Character)
 void USpeedBoostItem::OnSpeedBoostEnd()
 {
 	if(AffectedCharacter) {
+		AffectedCharacter->hasAbility = false;
 		AffectedCharacter->TankSpeed -= SpeedBoostAmount;
 		AffectedCharacter = nullptr;
 	}

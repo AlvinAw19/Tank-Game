@@ -55,6 +55,9 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	float TankSpeed;
+
+	UPROPERTY(EditAnywhere)
+	bool hasAbility = false;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Inventory")
 	class UInventoryActorComponent* InventoryComponent; 
