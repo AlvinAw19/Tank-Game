@@ -12,14 +12,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3b1d0421-f05a-4578-bd63-e5e79648e3fe" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Config/DefaultEditorSettings.ini" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Content/Blueprints/BP_ShrinkItem.uasset" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/A01_TankGame/ShrinkItem.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/A01_TankGame/ShrinkItem.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Content/Blueprints/BP_HorizontalTankActor.uasset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Source/A01_TankGame/HorizontalTankActor.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Source/A01_TankGame/HorizontalTankActor.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Levels/MainLevel.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Levels/MainLevel.umap" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/SpeedBoostItem.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/SpeedBoostItem.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Blueprints/BP_ShrinkItem.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/BP_ShrinkItem.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/ShrinkItem.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/ShrinkItem.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -148,6 +146,7 @@
       <workItem from="1741918786694" duration="1477000" />
       <workItem from="1741920334688" duration="3382000" />
       <workItem from="1742276680153" duration="3490000" />
+      <workItem from="1742347408198" duration="3887000" />
     </task>
     <servers />
   </component>
