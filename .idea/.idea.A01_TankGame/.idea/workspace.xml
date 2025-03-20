@@ -11,13 +11,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bd8270b4-0391-4d70-8a00-08075c9704dc" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Source/A01_TankGame/SpikeTrapActor.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/A01_TankGame/SpikeTrapActor.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.h" afterDir="false" />
-    </list>
+    <list default="true" id="bd8270b4-0391-4d70-8a00-08075c9704dc" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -141,7 +135,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1742442370264</updated>
-      <workItem from="1742442372272" duration="1064000" />
+      <workItem from="1742442372272" duration="1158000" />
     </task>
     <servers />
   </component>
