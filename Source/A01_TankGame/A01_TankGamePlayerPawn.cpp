@@ -105,6 +105,17 @@ bool AA01_TankGamePlayerPawn::AddItem(UItemObject* NewItem)
 	return InventoryComponent->AddItem(NewItem);
 }
 
+void AA01_TankGamePlayerPawn::DamageTank(float Damage)
+{
+	CurrentHealth -= Damage;
+	if(CurrentHealth <= 0)
+	{
+		APlayerController* PlayerController = Cast<APlayerController>(GetController());
+		PlayerController->RestartLevel();
+    }
+
+}
+
 void AA01_TankGamePlayerPawn::CreateDefaultItems()
 {
 }

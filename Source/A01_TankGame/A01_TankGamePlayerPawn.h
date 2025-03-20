@@ -60,7 +60,10 @@ public:
 	bool hasAbility = false;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Inventory")
-	class UInventoryActorComponent* InventoryComponent; 
+	class UInventoryActorComponent* InventoryComponent;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float CurrentHealth = 100;
 	
 
 	UFUNCTION()
@@ -71,6 +74,8 @@ public:
 		void ToggleInventory();
 	UFUNCTION()
 		bool AddItem(UItemObject* NewItem);
+	UFUNCTION()
+		void DamageTank(float Damage);
 
 	UPROPERTY(EditAnywhere, Category = "Tank Meshes")
 		UStaticMeshComponent* TankBody;
