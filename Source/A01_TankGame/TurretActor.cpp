@@ -3,6 +3,7 @@
 
 #include "TurretActor.h"
 #include "Projectile.h"
+#include "Kismet/KismetMathLibrary.h"
 
 // Sets default values
 ATurretActor::ATurretActor()
@@ -71,7 +72,7 @@ void ATurretActor::Tick(float DeltaTime)
 		return;
 	if(!ProjectileClass)
 		return;
-	if(bCanShoot && FVector::Distance(GetActorLocation(), TurretTarget->GetActorLocation()) <= TurretRange)
+	if(FVector::Distance(GetActorLocation(), TurretTarget->GetActorLocation()) <= TurretRange)
 	{
 		FVector Location = GetActorLocation();
 		FVector Direction = TurretTarget->GetActorLocation() - Location;
@@ -81,16 +82,20 @@ void ATurretActor::Tick(float DeltaTime)
 		float RotationAngleDeg = FMath::RadiansToDegrees(RotationAngleRad);
 		if(RotationAngleDeg <= FieldOfView)
 		{
-			FActorSpawnParameters SpawnParameters = FActorSpawnParameters();
-			SpawnParameters.bNoFail = false;
-			SpawnParameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-			FVector SpawnLocation = BulletOffset->GetComponentLocation();
-			FRotator ProjectileRot = Direction.Rotation();
-			AProjectile* Projectile = Cast<AProjectile>(GetWorld()->SpawnActor(ProjectileClass, &SpawnLocation, &ProjectileRot, SpawnParameters));
-
-			if (Projectile){
-				Projectile->Parent = this;
-				bCanShoot = false;
+			FRotator XRotation = UKismetMathLibrary::MakeRotFromX(Direction);
+			TankTurret->SetRelativeRotation(XRotation - GetActorRotation());
+			if (bCanShoot)
+			{
+				FActorSpawnParameters SpawnParameters = FActorSpawnParameters();
+				SpawnParameters.bNoFail = false;
+				SpawnParameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+				FVector SpawnLocation = BulletOffset->GetComponentLocation();
+				FRotator ProjectileRot = Direction.Rotation();
+				AProjectile* Projectile = Cast<AProjectile>(GetWorld()->SpawnActor(ProjectileClass, &SpawnLocation, &ProjectileRot, SpawnParameters));
+				if (Projectile){
+					Projectile->Parent = this;
+					bCanShoot = false;
+				}
 			}
 		}
 	}
