@@ -2,6 +2,7 @@
 
 
 #include "BasicEnemyActor.h"
+#include "Projectile.h"
 #include "A01_TankGamePlayerPawn.h"
 #include "Kismet/KismetMathLibrary.h"
 
@@ -30,6 +31,9 @@ ABasicEnemyActor::ABasicEnemyActor()
 	WheelRightThree = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Right Three"));
 	WheelRightFour = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Right Four"));
 
+	BulletOffset = CreateDefaultSubobject<USceneComponent>(TEXT("Bullet Offset"));
+	BulletOffset->SetupAttachment(TankBarrel);
+	
 	WheelLeftOne->SetupAttachment(TankBody);
 	WheelLeftTwo->SetupAttachment(TankBody);
 	WheelLeftThree->SetupAttachment(TankBody);
@@ -42,6 +46,12 @@ ABasicEnemyActor::ABasicEnemyActor()
 	Target = nullptr;
 	DamageAmount = 50;
 	EnemySpeed = 200;
+
+	ShootingDelay = 2;
+	bCanShoot = true;
+	FieldOfView = 45;
+	TurretRange = 400;
+	
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 
@@ -82,5 +92,44 @@ void ABasicEnemyActor::Tick(float DeltaTime)
 	EnemyRotation.Pitch = 0;
 	EnemyRotation.Roll = 0;
 	SetActorLocationAndRotation(NewLocation, EnemyRotation);
+
+	if(!bCanShoot) {
+		ReloadTimer += DeltaTime;
+		if(ReloadTimer >= ShootingDelay) {
+			bCanShoot = true;
+			ReloadTimer = 0;
+		}
+	}
+	if(!TurretTarget)
+		return;
+	if(!ProjectileClass)
+		return;
+	if(FVector::Distance(GetActorLocation(), TurretTarget->GetActorLocation()) <= TurretRange)
+	{
+		FVector Location = GetActorLocation();
+		FVector B_Direction = TurretTarget->GetActorLocation() - Location;
+		B_Direction.Normalize();
+		FVector Forward = GetActorForwardVector();
+		float RotationAngleRad = FMath::Acos(Forward.Dot(B_Direction));
+		float RotationAngleDeg = FMath::RadiansToDegrees(RotationAngleRad);
+		if(RotationAngleDeg <= FieldOfView)
+		{
+			FRotator XRotation = UKismetMathLibrary::MakeRotFromX(B_Direction);
+			TankTurret->SetRelativeRotation(XRotation - GetActorRotation());
+			if (bCanShoot)
+			{
+				FActorSpawnParameters SpawnParameters = FActorSpawnParameters();
+				SpawnParameters.bNoFail = false;
+				SpawnParameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+				FVector SpawnLocation = BulletOffset->GetComponentLocation();
+				FRotator ProjectileRot = B_Direction.Rotation();
+				AProjectile* Projectile = Cast<AProjectile>(GetWorld()->SpawnActor(ProjectileClass, &SpawnLocation, &ProjectileRot, SpawnParameters));
+				if (Projectile){
+					Projectile->Parent = this;
+					bCanShoot = false;
+				}
+			}
+		}
+	}
 }
 

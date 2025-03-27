@@ -24,8 +24,29 @@ public:
 
 	UFUNCTION()
 	void OnEnemyCollision(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComponent,
-	 int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
+		int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TSubclassOf<class AProjectile> ProjectileClass;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float ShootingDelay;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float FieldOfView;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float TurretRange;
+
+	UPROPERTY()
+	AActor* TurretTarget;
+	
+	UPROPERTY(EditAnywhere)
+	USceneComponent* BulletOffset;
+
+	bool bCanShoot;
+	float ReloadTimer;
+	
 	UPROPERTY(EditAnywhere,Category = "Tank Meshes")
 	UStaticMeshComponent* TankBody;
 	UPROPERTY(EditAnywhere,Category = "Tank Meshes")
