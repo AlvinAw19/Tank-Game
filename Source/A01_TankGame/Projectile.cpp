@@ -15,7 +15,7 @@ AProjectile::AProjectile()
     MovementSpeed = 2500;
     MaximumLifetime = 5;
     CurrentLifetime = 0;
-    DamageAmount = 25;
+    DamageAmount = 20;
 
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;

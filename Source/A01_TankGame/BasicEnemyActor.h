@@ -21,6 +21,7 @@ public:
     float EnemySpeed;
     UPROPERTY(EditAnywhere, BlueprintReadWrite)
     float DamageAmount;
+	float AmmunitionCount;
 
 	UFUNCTION()
 	void OnEnemyCollision(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComponent,

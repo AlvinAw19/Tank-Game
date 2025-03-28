@@ -8,15 +8,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b8f80f7c-efba-432a-9866-97a006a4d7ef" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Content/Blueprints/BP_EnemySpawnerActor.uasset" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/A01_TankGame/EnemySpawnerActor.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/A01_TankGame/EnemySpawnerActor.h" afterDir="false" />
+    <list default="true" id="2aa67427-3775-445a-94e2-d4f35e5ef00d" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Content/Blueprints/BP_EnemyActor.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/BP_EnemyActor.uasset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Content/Levels/MainLevel.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Levels/MainLevel.umap" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/BasicEnemyActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/BasicEnemyActor.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/BasicEnemyActor.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/BasicEnemyActor.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/Projectile.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/Projectile.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -30,7 +28,7 @@
   "customColor": "",
   "associatedIndex": 0
 }]]></component>
-  <component name="ProjectId" id="2uspyq0nvH7CZrLbE64nH3ehvVe" />
+  <component name="ProjectId" id="2uvPU4P3jTPJC6J6gLyQVj3rMoW" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -81,12 +79,12 @@
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="b8f80f7c-efba-432a-9866-97a006a4d7ef" name="Changes" comment="" />
-      <created>1743047395354</created>
+      <changelist id="2aa67427-3775-445a-94e2-d4f35e5ef00d" name="Changes" comment="" />
+      <created>1743126087898</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1743047395354</updated>
-      <workItem from="1743047397820" duration="3946000" />
+      <updated>1743126087898</updated>
+      <workItem from="1743126090578" duration="1186000" />
     </task>
     <servers />
   </component>

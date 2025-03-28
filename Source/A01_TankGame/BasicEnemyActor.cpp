@@ -46,6 +46,7 @@ ABasicEnemyActor::ABasicEnemyActor()
 	Target = nullptr;
 	DamageAmount = 50;
 	EnemySpeed = 200;
+	AmmunitionCount = 2;
 
 	ShootingDelay = 2;
 	bCanShoot = true;
@@ -74,6 +75,7 @@ void ABasicEnemyActor::OnEnemyCollision(UPrimitiveComponent* OverlappedComponent
 void ABasicEnemyActor::BeginPlay()
 {
 	Super::BeginPlay();
+	TurretTarget = GetWorld()->GetFirstPlayerController()->GetPawn();
 	TankBody->OnComponentBeginOverlap.AddDynamic(this, &ABasicEnemyActor::OnEnemyCollision);
 
 }
@@ -82,54 +84,63 @@ void ABasicEnemyActor::BeginPlay()
 void ABasicEnemyActor::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-	if(!Target)
-		return;
-	FVector Direction = Target->GetActorLocation() - GetActorLocation();
-	Direction.Normalize();
-	Direction.Z = 0;
-	FVector NewLocation = GetActorLocation() + (Direction * EnemySpeed * DeltaTime);
-	FRotator EnemyRotation = UKismetMathLibrary::MakeRotFromX(Direction);
-	EnemyRotation.Pitch = 0;
-	EnemyRotation.Roll = 0;
-	SetActorLocationAndRotation(NewLocation, EnemyRotation);
-
-	if(!bCanShoot) {
-		ReloadTimer += DeltaTime;
-		if(ReloadTimer >= ShootingDelay) {
-			bCanShoot = true;
-			ReloadTimer = 0;
-		}
-	}
-	if(!TurretTarget)
-		return;
-	if(!ProjectileClass)
-		return;
-	if(FVector::Distance(GetActorLocation(), TurretTarget->GetActorLocation()) <= TurretRange)
+	if (AmmunitionCount == 0)
 	{
-		FVector Location = GetActorLocation();
-		FVector B_Direction = TurretTarget->GetActorLocation() - Location;
-		B_Direction.Normalize();
-		FVector Forward = GetActorForwardVector();
-		float RotationAngleRad = FMath::Acos(Forward.Dot(B_Direction));
-		float RotationAngleDeg = FMath::RadiansToDegrees(RotationAngleRad);
-		if(RotationAngleDeg <= FieldOfView)
+		if(!Target)
+			return;
+		FVector Direction = Target->GetActorLocation() - GetActorLocation();
+		Direction.Normalize();
+		Direction.Z = 0;
+		FVector NewLocation = GetActorLocation() + (Direction * EnemySpeed * DeltaTime);
+		FRotator EnemyRotation = UKismetMathLibrary::MakeRotFromX(Direction);
+		EnemyRotation.Pitch = 0;
+		EnemyRotation.Roll = 0;
+		SetActorLocationAndRotation(NewLocation, EnemyRotation);
+	}
+	
+
+	if (AmmunitionCount > 0)
+	{
+		if(!bCanShoot) {
+			ReloadTimer += DeltaTime;
+			if(ReloadTimer >= ShootingDelay) {
+				bCanShoot = true;
+				ReloadTimer = 0;
+			}
+		}
+		if(!TurretTarget)
+			return;
+		if(!ProjectileClass)
+			return;
+		if(FVector::Distance(GetActorLocation(), TurretTarget->GetActorLocation()) <= TurretRange)
 		{
-			FRotator XRotation = UKismetMathLibrary::MakeRotFromX(B_Direction);
-			TankTurret->SetRelativeRotation(XRotation - GetActorRotation());
-			if (bCanShoot)
+			FVector Location = GetActorLocation();
+			FVector Direction = TurretTarget->GetActorLocation() - Location;
+			Direction.Normalize();
+			FVector Forward = GetActorForwardVector();
+			float RotationAngleRad = FMath::Acos(Forward.Dot(Direction));
+			float RotationAngleDeg = FMath::RadiansToDegrees(RotationAngleRad);
+			if(RotationAngleDeg <= FieldOfView)
 			{
-				FActorSpawnParameters SpawnParameters = FActorSpawnParameters();
-				SpawnParameters.bNoFail = false;
-				SpawnParameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-				FVector SpawnLocation = BulletOffset->GetComponentLocation();
-				FRotator ProjectileRot = B_Direction.Rotation();
-				AProjectile* Projectile = Cast<AProjectile>(GetWorld()->SpawnActor(ProjectileClass, &SpawnLocation, &ProjectileRot, SpawnParameters));
-				if (Projectile){
-					Projectile->Parent = this;
-					bCanShoot = false;
+				FRotator XRotation = UKismetMathLibrary::MakeRotFromX(Direction);
+				TankTurret->SetRelativeRotation(XRotation - GetActorRotation());
+				if (bCanShoot)
+				{
+					FActorSpawnParameters SpawnParameters = FActorSpawnParameters();
+					SpawnParameters.bNoFail = false;
+					SpawnParameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+					FVector SpawnLocation = BulletOffset->GetComponentLocation();
+					FRotator ProjectileRot = Direction.Rotation();
+					AProjectile* Projectile = Cast<AProjectile>(GetWorld()->SpawnActor(ProjectileClass, &SpawnLocation, &ProjectileRot, SpawnParameters));
+					if (Projectile){
+						Projectile->Parent = this;
+						bCanShoot = false;
+						AmmunitionCount--;
+					}
 				}
 			}
 		}
 	}
+	
 }
 
