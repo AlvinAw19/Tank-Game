@@ -102,6 +102,29 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Tank Meshes")
 		UStaticMeshComponent* WheelRightFour;
 
+	UPROPERTY(EditAnywhere)
+		UInputAction* ShootAction;
+	UPROPERTY(EditAnywhere)
+		UInputAction* TurnAction;
+	UPROPERTY(EditAnywhere)
+		UInputAction* RotateTurretAction;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+    TSubclassOf<class AProjectile> ProjectileClass;
+	UPROPERTY(EditAnywhere)
+	USceneComponent* TankBarrelOffset;
+
+	float TurnAxis;
+	float RotateTurretAxis;
+	UPROPERTY(EditAnywhere)
+	float TurnSpeed;
+
+	UFUNCTION()
+	void Shoot();
+	UFUNCTION()
+	void Turn(const FInputActionValue& Value);
+	UFUNCTION()
+	void RotateTurret(const FInputActionValue& Value);
+
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;

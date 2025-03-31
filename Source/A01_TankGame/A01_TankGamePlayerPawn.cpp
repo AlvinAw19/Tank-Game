@@ -36,7 +36,11 @@ AA01_TankGamePlayerPawn::AA01_TankGamePlayerPawn()
 	WheelRightTwo->SetupAttachment(TankBody);
 	WheelRightThree->SetupAttachment(TankBody);
 	WheelRightFour->SetupAttachment(TankBody);
-	
+
+	TankBarrelOffset = CreateDefaultSubobject<USceneComponent>(TEXT("Tank Barrel Offset"));
+    TankBarrelOffset->SetupAttachment(TankBarrel);
+    TurnSpeed = 90;
+
  	// Set this pawn to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 	
@@ -120,6 +124,18 @@ void AA01_TankGamePlayerPawn::CreateDefaultItems()
 {
 }
 
+void AA01_TankGamePlayerPawn::Shoot()
+{
+}
+
+void AA01_TankGamePlayerPawn::Turn(const FInputActionValue& Value)
+{
+}
+
+void AA01_TankGamePlayerPawn::RotateTurret(const FInputActionValue& Value)
+{
+}
+
 // Called when the game starts or when spawned
 void AA01_TankGamePlayerPawn::BeginPlay()
 {
@@ -166,6 +182,11 @@ void AA01_TankGamePlayerPawn::SetupPlayerInputComponent(UInputComponent* PlayerI
 		EnhancedInputComponent -> BindAction(MoveAction, ETriggerEvent::Triggered, this, &AA01_TankGamePlayerPawn::Move);
 		EnhancedInputComponent -> BindAction(MoveAction, ETriggerEvent::Completed, this, &AA01_TankGamePlayerPawn::MoveEnd);
 		EnhancedInputComponent -> BindAction(InventoryAction, ETriggerEvent::Started, this, &AA01_TankGamePlayerPawn::ToggleInventory);
+		EnhancedInputComponent -> BindAction(ShootAction, ETriggerEvent::Started, this, &AA01_TankGamePlayerPawn::Shoot);
+		EnhancedInputComponent -> BindAction(TurnAction, ETriggerEvent::Triggered, this, &AA01_TankGamePlayerPawn::Turn);
+		EnhancedInputComponent -> BindAction(TurnAction, ETriggerEvent::Completed, this, &AA01_TankGamePlayerPawn::MoveEnd);
+		EnhancedInputComponent -> BindAction(RotateTurretAction, ETriggerEvent::Triggered, this, &AA01_TankGamePlayerPawn::RotateTurret);
+		EnhancedInputComponent -> BindAction(RotateTurretAction, ETriggerEvent::Completed, this, &AA01_TankGamePlayerPawn::MoveEnd);
 	}
 		
 }
