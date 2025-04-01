@@ -129,17 +129,6 @@ void ABasicEnemyActor::Tick(float DeltaTime)
 			}
 		}
 	}
-	
-	// If the player is out of range or there is no ammunition, move towards the player
-	else if (AmmunitionCount == 0 || FVector::Distance(GetActorLocation(), TurretTarget->GetActorLocation()) > TurretRange)
-	{
-		FVector DirectionToPlayer = TurretTarget->GetActorLocation() - GetActorLocation();
-		DirectionToPlayer.Normalize();
-		DirectionToPlayer.Z = 0;  // Ensure movement stays on the X-Y plane
-		FVector NewLocation = GetActorLocation() + (DirectionToPlayer * EnemySpeed * DeltaTime);
-		FRotator EnemyRotation = UKismetMathLibrary::MakeRotFromX(DirectionToPlayer);
-		SetActorLocationAndRotation(NewLocation, EnemyRotation);
-	}
 	else
 	{
 		// If no conditions are met, simply ensure the enemy is still targeting the player and moving toward them

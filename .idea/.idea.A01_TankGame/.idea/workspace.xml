@@ -4,18 +4,10 @@
     <projectFile>Intermediate/ProjectFiles/A01_TankGame.vcxproj</projectFile>
     <projectFile>Intermediate/ProjectFiles/UE5.vcxproj</projectFile>
   </component>
-  <component name="AutoImportSettings">
-    <option name="autoReloadType" value="SELECTIVE" />
-  </component>
   <component name="ChangeListManager">
-    <list default="true" id="2aa67427-3775-445a-94e2-d4f35e5ef00d" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Content/Input/IA_RotateTurret.uasset" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Content/Input/IA_Shoot.uasset" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Content/Input/IA_Turn.uasset" afterDir="false" />
+    <list default="true" id="8829ec13-7631-4868-b9e4-5b6d121ca8e0" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Input/IMC_PlayerTank.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Input/IMC_PlayerTank.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/BasicEnemyActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/BasicEnemyActor.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -25,29 +17,20 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="HighlightingSettingsPerFile">
-    <setting file="file://$PROJECT_DIR$/Source/A01_TankGame/ShieldPlayer.cpp" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Source/A01_TankGame/ShieldPlayer.h" root0="FORCE_HIGHLIGHTING" />
-  </component>
-  <component name="ProjectColorInfo">{
-  &quot;customColor&quot;: &quot;&quot;,
-  &quot;associatedIndex&quot;: 0
-}</component>
-  <component name="ProjectId" id="2uvPU4P3jTPJC6J6gLyQVj3rMoW" />
+  <component name="ProjectColorInfo"><![CDATA[{
+  "customColor": "",
+  "associatedIndex": 0
+}]]></component>
+  <component name="ProjectId" id="2v78mWmPkQbijeBbHSVfwQx2nGm" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    "C/C++ Project.A01_TankGame.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "main",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "vue.rearranger.settings.migration": "true"
   }
@@ -85,13 +68,12 @@
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="2aa67427-3775-445a-94e2-d4f35e5ef00d" name="Changes" comment="" />
-      <created>1743126087898</created>
+      <changelist id="8829ec13-7631-4868-b9e4-5b6d121ca8e0" name="Changes" comment="" />
+      <created>1743484911645</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1743126087898</updated>
-      <workItem from="1743126090578" duration="1186000" />
-      <workItem from="1743386694639" duration="15543000" />
+      <updated>1743484911645</updated>
+      <workItem from="1743484915160" duration="212000" />
     </task>
     <servers />
   </component>
