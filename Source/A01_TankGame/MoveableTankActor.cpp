@@ -2,6 +2,8 @@
 
 
 #include "MoveableTankActor.h"
+#include "A01_TankGame.h"
+
 
 // Sets default values
 AMoveableTankActor::AMoveableTankActor()
@@ -57,7 +59,11 @@ void AMoveableTankActor::Tick(float DeltaTime)
 	if(Waypoints.Num() == 0 || GoalIndex >= Waypoints.Num())
 		return;
 	FVector Direction = Waypoints[GoalIndex] - GetActorLocation();
+	UE_LOG(EnemyMovement, Display, TEXT("Moving Tank Actor: %s has a direction of: %s"), *GetName(), *Direction.ToString());
+
 	Direction.Normalize();
+	UE_LOG(EnemyMovement, Display, TEXT("Moving Tank Actor: %s has a normalised direction of: %s"), *GetName(), *Direction.ToString());
+
 	Direction *= MovementSpeed * DeltaTime;
 	FVector NewLocation = GetActorLocation() + Direction;
 	if(FVector::Distance(Waypoints[GoalIndex], NewLocation) <= ToleranceThreshold) {
