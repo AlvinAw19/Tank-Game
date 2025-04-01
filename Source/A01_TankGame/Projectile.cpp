@@ -3,6 +3,7 @@
 
 #include "Projectile.h"
 #include "A01_TankGamePlayerPawn.h"
+#include "BasicEnemyActor.h"
 
 
 // Sets default values
@@ -33,6 +34,10 @@ void AProjectile::OnProjectileHit(UPrimitiveComponent* OverlappedComponent, AAct
 	if(AA01_TankGamePlayerPawn* Character = Cast<AA01_TankGamePlayerPawn>(OtherActor)) {
 		Character->DamageTank(DamageAmount);
 	}
+	if (ABasicEnemyActor* Enemy = Cast<ABasicEnemyActor>(OtherActor)){
+     Enemy->Destroy();
+    }
+
 	Destroy();
 }
 

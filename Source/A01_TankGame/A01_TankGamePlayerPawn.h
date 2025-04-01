@@ -109,9 +109,9 @@ public:
 	UPROPERTY(EditAnywhere)
 		UInputAction* RotateTurretAction;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-    TSubclassOf<class AProjectile> ProjectileClass;
+		TSubclassOf<class AProjectile> ProjectileClass;
 	UPROPERTY(EditAnywhere)
-	USceneComponent* TankBarrelOffset;
+		USceneComponent* TankBarrelOffset;
 
 	float TurnAxis;
 	float RotateTurretAxis;
