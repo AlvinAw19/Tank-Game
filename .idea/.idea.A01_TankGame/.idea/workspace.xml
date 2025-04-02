@@ -9,16 +9,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e426388e-b4ba-4275-9fba-c098c5a4e926" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/encodings.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGame.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGame.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGame.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGame.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/BasicEnemyActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/BasicEnemyActor.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/EnemySpawnerActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/EnemySpawnerActor.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/SpeedBoostItem.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/SpeedBoostItem.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/Projectile.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/Projectile.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/ShrinkItem.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/ShrinkItem.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/TurretActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/TurretActor.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/TurretActor.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/TurretActor.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -101,6 +98,7 @@
       <updated>1743563703143</updated>
       <workItem from="1743563705028" duration="3884000" />
       <workItem from="1743567652987" duration="3203000" />
+      <workItem from="1743573063741" duration="469000" />
     </task>
     <servers />
   </component>

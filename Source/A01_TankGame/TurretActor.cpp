@@ -97,7 +97,7 @@ void ATurretActor::Tick(float DeltaTime)
 				AProjectile* Projectile = Cast<AProjectile>(GetWorld()->SpawnActor(ProjectileClass, &SpawnLocation, &ProjectileRot, SpawnParameters));
 				if (Projectile){
 					Projectile->Parent = this;
-					UE_LOG(ShootingAction, Display, TEXT("Turret: %s spawns a projectile"), *GetName());
+					UE_LOG(Enemy, Display, TEXT("Turret: %s spawns a projectile"), *GetName());
 					bCanShoot = false;
 				}
 				if (bInTurretRange == false)

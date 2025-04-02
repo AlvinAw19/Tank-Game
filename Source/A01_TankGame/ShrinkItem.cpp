@@ -23,7 +23,7 @@ void UShrinkItem::UseItem(AA01_TankGamePlayerPawn* Character)
 		AffectedCharacter->SetActorScale3D(FVector(0.5f, 0.5f, 0.5f));
 		
 		FVector AffectedCharacterLocation= AffectedCharacter->GetActorLocation();
-		AffectedCharacterLocation.Z -= 45;
+		// AffectedCharacterLocation.Z -= 45;
 		AffectedCharacter -> SetActorLocation(AffectedCharacterLocation);
 		
 		Character->GetWorld()->GetTimerManager().SetTimer(BoostTimer, this, &UShrinkItem::OnShrinkEnd, ShrinkDuration, false);
@@ -36,7 +36,7 @@ void UShrinkItem::OnShrinkEnd()
 		AffectedCharacter->hasAbility = false;
 		AffectedCharacter->SetActorScale3D(FVector(1.f, 1.f, 1.f));
 		FVector AffectedCharacterLocation= AffectedCharacter->GetActorLocation();
-		AffectedCharacterLocation.Z += 45;
+		// AffectedCharacterLocation.Z += 45;
 		AffectedCharacter -> SetActorLocation(AffectedCharacterLocation);
 		AffectedCharacter = nullptr;
 	}
