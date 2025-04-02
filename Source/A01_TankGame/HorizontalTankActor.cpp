@@ -66,7 +66,7 @@ void AHorizontalTankActor::Tick(float DeltaTime)
 		NewLocation = CurrentGoal;
 		CurrentGoal = PreviousStartLocation;
 		PreviousStartLocation = NewLocation;
-		UE_LOG(EnemyMovement, Display, TEXT("Horizontal Tank Actor: %s is moving to: %s"), *GetName(), *NewLocation.ToString());
+		UE_LOG(EnemyMovement, Display, TEXT("Horizontal Tank Actor: %s is moved to: %s"), *GetName(), *NewLocation.ToString());
 	}
 	SetActorLocation(NewLocation);
 }

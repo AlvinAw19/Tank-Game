@@ -67,7 +67,7 @@ void ALoopingTankActor::Tick(float DeltaTime)
 	if(FVector::Distance(Waypoints[GoalIndex], NewLocation) <= ToleranceThreshold) {
 		NewLocation = Waypoints[GoalIndex];
 		GoalIndex++;
-		UE_LOG(EnemyMovement, Display, TEXT("Looping Tank Actor: %s is moving to: %s"), *GetName(), *NewLocation.ToString());
+		// UE_LOG(EnemyMovement, Display, TEXT("Looping Tank Actor: %s is moving to: %s"), *GetName(), *NewLocation.ToString());
 	}
 	SetActorLocation(NewLocation);
 }

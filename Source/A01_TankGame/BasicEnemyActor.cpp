@@ -70,7 +70,7 @@ void ABasicEnemyActor::OnEnemyCollision(UPrimitiveComponent* OverlappedComponent
 			Character->DamageTank(DamageAmount);
 		}
 		Destroy();
-		UE_LOG(EnemyMovement, Display, TEXT("Basic Enemy Tank Actor: %s heading to direction of player pawn: %s"), *GetName(), *GetActorLocation().ToString());
+		// UE_LOG(EnemyMovement, Display, TEXT("Basic Enemy Tank Actor: %s heading to direction of player pawn: %s"), *GetName(), *GetActorLocation().ToString());
 	}
 }
 

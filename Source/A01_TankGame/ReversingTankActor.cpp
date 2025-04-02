@@ -72,7 +72,7 @@ void AReversingTankActor::Tick(float DeltaTime)
 	FVector NewLocation = GetActorLocation() + Direction;
 	if(FVector::Distance(Waypoints[GoalIndex], NewLocation) <= ToleranceThreshold) {
 		NewLocation = Waypoints[GoalIndex];
-		UE_LOG(EnemyMovement, Display, TEXT("Reversing Tank Actor: %s is reversing to: %s"), *GetName(), *NewLocation.ToString());
+		// UE_LOG(EnemyMovement, Display, TEXT("Reversing Tank Actor: %s is reversing to: %s"), *GetName(), *NewLocation.ToString());
 		if (WaypointsChanged == false)
 		{
 			GoalIndex++;

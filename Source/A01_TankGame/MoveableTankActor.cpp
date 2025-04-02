@@ -69,7 +69,8 @@ void AMoveableTankActor::Tick(float DeltaTime)
 	if(FVector::Distance(Waypoints[GoalIndex], NewLocation) <= ToleranceThreshold) {
 		NewLocation = Waypoints[GoalIndex];
 		GoalIndex++;
-		UE_LOG(EnemyMovement, Display, TEXT("Moving Tank Actor: %s has a direction of: %s"), *GetName(), *NewLocation.ToString());
+		UE_LOG(EnemyMovement, Display, TEXT("Moveable Tank Actor: %s is moved to: %s"), *GetName(), *NewLocation.ToString());
+
 	}
 	SetActorLocation(NewLocation);
 }
