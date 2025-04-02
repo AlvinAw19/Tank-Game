@@ -2,6 +2,8 @@
 
 #include "Projectile.h"
 #include "A01_TankGamePlayerPawn.h"
+
+#include "A01_TankGame.h"
 #include "InventoryActorComponent.h"
 
 // Sets default values
@@ -114,6 +116,7 @@ bool AA01_TankGamePlayerPawn::AddItem(UItemObject* NewItem)
 void AA01_TankGamePlayerPawn::DamageTank(float Damage)
 {
 	CurrentHealth -= Damage;
+	UE_LOG(PlayerDamage, Display, TEXT("PlayerPawn received a damage of: %f"), Damage);
 	if(CurrentHealth <= 0)
 	{
 		APlayerController* PlayerController = Cast<APlayerController>(GetController());

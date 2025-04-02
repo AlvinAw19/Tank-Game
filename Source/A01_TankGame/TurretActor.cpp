@@ -80,6 +80,9 @@ void ATurretActor::Tick(float DeltaTime)
 		FVector Forward = GetActorForwardVector();
 		float RotationAngleRad = FMath::Acos(Forward.Dot(Direction));
 		float RotationAngleDeg = FMath::RadiansToDegrees(RotationAngleRad);
+
+		// UE_LOG(LogTurretDetection, Log, TEXT("Rotation Angle: %f degrees"), RotationAngleDeg);
+
 		if(RotationAngleDeg <= FieldOfView)
 		{
 			FRotator XRotation = UKismetMathLibrary::MakeRotFromX(Direction);
