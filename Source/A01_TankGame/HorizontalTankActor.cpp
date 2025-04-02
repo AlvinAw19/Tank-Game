@@ -3,6 +3,8 @@
 
 #include "HorizontalTankActor.h"
 
+#include "A01_TankGame.h"
+
 // Sets default values
 AHorizontalTankActor::AHorizontalTankActor()
 {
@@ -64,6 +66,7 @@ void AHorizontalTankActor::Tick(float DeltaTime)
 		NewLocation = CurrentGoal;
 		CurrentGoal = PreviousStartLocation;
 		PreviousStartLocation = NewLocation;
+		UE_LOG(EnemyMovement, Display, TEXT("Horizontal Tank Actor: %s is moving to: %s"), *GetName(), *NewLocation.ToString());
 	}
 	SetActorLocation(NewLocation);
 }

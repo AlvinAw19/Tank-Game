@@ -6,3 +6,4 @@
 IMPLEMENT_PRIMARY_GAME_MODULE( FDefaultGameModuleImpl, A01_TankGame, "A01_TankGame" );
 
 DEFINE_LOG_CATEGORY(EnemyMovement);
+DEFINE_LOG_CATEGORY(ItemUsage);

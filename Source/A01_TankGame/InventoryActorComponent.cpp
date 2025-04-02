@@ -3,7 +3,7 @@
 
 #include "InventoryActorComponent.h"
 
-#include "A01_TankGamePlayerPawn.h"
+#include "A01_TankGame.h"
 #include "ItemObject.h"
 
 // Sets default values for this component's properties
@@ -39,6 +39,7 @@ bool UInventoryActorComponent::UseItemAtIndex(int32 Index, AA01_TankGamePlayerPa
 		return false;
 }
 	UItemObject* UsedItem = InventoryItems[Index];
+	UE_LOG(ItemUsage, Display, TEXT("Item: %s is being used"), *UsedItem->GetName());
 	UsedItem->UseItem(Pawn);
 	InventoryItems.RemoveAt(Index);
 	return true
@@ -51,6 +52,7 @@ bool UInventoryActorComponent::DeleteItemAtIndex(int32 Index)
 	{
 		return false;
 	}
+	UE_LOG(ItemUsage, Display, TEXT("Item: %s is being deleted"), *InventoryItems[Index]->GetName());
 	InventoryItems.RemoveAt(Index);
 	return true;
 }
@@ -60,6 +62,8 @@ bool UInventoryActorComponent::AddItem(UItemObject* NewItem)
 	if (InventoryItems.Num() >= InventorySize)
 		return false;
 	InventoryItems.Add(NewItem);
+	UE_LOG(ItemUsage, Display, TEXT("Item: %s is being added"), *NewItem->GetName());
+
 	return true;
 }
 
