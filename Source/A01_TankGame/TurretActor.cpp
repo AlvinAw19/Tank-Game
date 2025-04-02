@@ -2,6 +2,7 @@
 
 
 #include "TurretActor.h"
+#include "A01_TankGame.h"
 #include "Projectile.h"
 #include "Kismet/KismetMathLibrary.h"
 
@@ -80,9 +81,8 @@ void ATurretActor::Tick(float DeltaTime)
 		FVector Forward = GetActorForwardVector();
 		float RotationAngleRad = FMath::Acos(Forward.Dot(Direction));
 		float RotationAngleDeg = FMath::RadiansToDegrees(RotationAngleRad);
-
-		// UE_LOG(LogTurretDetection, Log, TEXT("Rotation Angle: %f degrees"), RotationAngleDeg);
-
+		
+		
 		if(RotationAngleDeg <= FieldOfView)
 		{
 			FRotator XRotation = UKismetMathLibrary::MakeRotFromX(Direction);
@@ -97,10 +97,20 @@ void ATurretActor::Tick(float DeltaTime)
 				AProjectile* Projectile = Cast<AProjectile>(GetWorld()->SpawnActor(ProjectileClass, &SpawnLocation, &ProjectileRot, SpawnParameters));
 				if (Projectile){
 					Projectile->Parent = this;
+					UE_LOG(ShootingAction, Display, TEXT("Turret: %s spawns a projectile"), *GetName());
 					bCanShoot = false;
+				}
+				if (bInTurretRange == false)
+				{
+					UE_LOG(TurretDetection, Display, TEXT("Turret Actor: %s detected PlayerPawn"), *GetName());
+					bInTurretRange = true;
 				}
 			}
 		}
+	}
+	if (bInTurretRange == true)
+	{
+		bInTurretRange = false;
 	}
 }
 

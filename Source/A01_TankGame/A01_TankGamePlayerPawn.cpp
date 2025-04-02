@@ -116,7 +116,7 @@ bool AA01_TankGamePlayerPawn::AddItem(UItemObject* NewItem)
 void AA01_TankGamePlayerPawn::DamageTank(float Damage)
 {
 	CurrentHealth -= Damage;
-	UE_LOG(PlayerDamage, Display, TEXT("PlayerPawn received a damage of: %f"), Damage);
+	UE_LOG(PlayerDamage, Display, TEXT("PlayerPawn received a damage of: %f, current health changes to: %f"), Damage, CurrentHealth);
 	if(CurrentHealth <= 0)
 	{
 		APlayerController* PlayerController = Cast<APlayerController>(GetController());

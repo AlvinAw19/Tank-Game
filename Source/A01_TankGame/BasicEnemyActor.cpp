@@ -127,6 +127,7 @@ void ABasicEnemyActor::Tick(float DeltaTime)
 						Projectile->Parent = this;
 						bCanShoot = false;
 						AmmunitionCount--;
+						UE_LOG(ShootingAction, Display, TEXT("Enemy: %s shoots at Player Pawn"), *GetName());
 					}
 				}
 			}

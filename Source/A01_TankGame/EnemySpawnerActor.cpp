@@ -3,6 +3,8 @@
 #include "BasicEnemyActor.h"
 #include "EnemySpawnerActor.h"
 
+#include "A01_TankGame.h"
+
 void AEnemySpawnerActor::SpawnEnemy()
 {
 	if(!EnemyTarget)
@@ -18,6 +20,7 @@ void AEnemySpawnerActor::SpawnEnemy()
 	SpawnParameters));
 	if (NewEnemy) {
 		NewEnemy->Target = EnemyTarget;
+		UE_LOG(Spawner, Display, TEXT("Enemy Spawner: %s has been spawned at Location: %s"), *GetName(), *RandomSpawn.ToString());
 	}
 }
 

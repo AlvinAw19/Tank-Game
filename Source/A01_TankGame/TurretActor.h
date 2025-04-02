@@ -35,7 +35,7 @@ public:
 
 	bool bCanShoot;
 	float ReloadTimer;
-	bool bInTurretRange;
+	bool bInTurretRange = false;
 	
 	UPROPERTY(EditAnywhere,Category = "Tank Meshes")
 	UStaticMeshComponent* TankBody;
