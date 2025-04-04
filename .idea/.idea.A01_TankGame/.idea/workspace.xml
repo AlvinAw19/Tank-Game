@@ -8,14 +8,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e426388e-b4ba-4275-9fba-c098c5a4e926" name="Changes" comment="">
+    <list default="true" id="f11a7f31-0d95-42d1-888d-6d6a0f68a914" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGame.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGame.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGame.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGame.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/BasicEnemyActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/BasicEnemyActor.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/Projectile.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/Projectile.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Levels/MainLevel.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Levels/MainLevel.umap" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/EnemySpawnerActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/EnemySpawnerActor.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/ShrinkItem.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/ShrinkItem.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/TurretActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/TurretActor.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/SpeedBoostItem.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/SpeedBoostItem.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -25,39 +24,28 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="HighlightingSettingsPerFile">
-    <setting file="file://$PROJECT_DIR$/../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Runtime/CoreUObject/Public/UObject/UObjectBaseUtility.h" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Source/A01_TankGame/A01_TankGame.cpp" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Source/A01_TankGame/A01_TankGame.h" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.h" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Source/A01_TankGame/InventoryActorComponent.cpp" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Source/A01_TankGame/MoveableTankActor.cpp" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Source/A01_TankGame/TurretActor.cpp" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Source/A01_TankGame/TurretActor.h" root0="FORCE_HIGHLIGHTING" />
-  </component>
-  <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
-  <component name="ProjectColorInfo">{
-  &quot;customColor&quot;: &quot;&quot;,
-  &quot;associatedIndex&quot;: 0
-}</component>
-  <component name="ProjectId" id="2v9iTvXmRaQCIgx45ByTM8yOVDb" />
+  <component name="ProjectColorInfo"><![CDATA[{
+  "customColor": "",
+  "associatedIndex": 0
+}]]></component>
+  <component name="ProjectId" id="2vFbbqTPQtiwkhlxOR2Y9Tcs4a8" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "main",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RunManager" selected="C/C++ Project.A01_TankGame">
     <configuration name="A01_TankGame" type="CppProject" factoryName="C++ Project">
       <configuration_1 setup="1">
@@ -91,21 +79,18 @@
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="e426388e-b4ba-4275-9fba-c098c5a4e926" name="Changes" comment="" />
-      <created>1743563703143</created>
+      <changelist id="f11a7f31-0d95-42d1-888d-6d6a0f68a914" name="Changes" comment="" />
+      <created>1743743844822</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1743563703143</updated>
-      <workItem from="1743563705028" duration="3884000" />
-      <workItem from="1743567652987" duration="3203000" />
-      <workItem from="1743573063741" duration="469000" />
+      <updated>1743743844822</updated>
+      <workItem from="1743743846488" duration="3310000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
-  <component name="UnityCheckinConfiguration" checkUnsavedScenes="true" />
   <component name="UnityProjectConfiguration" hasMinimizedUI="false" />
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />

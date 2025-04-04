@@ -57,7 +57,10 @@ public:
 	float TankSpeed;
 
 	UPROPERTY(EditAnywhere)
-	bool hasAbility = false;
+	bool hasShrinkAbility = false;
+
+	UPROPERTY(EditAnywhere)
+	bool hasSpeedBoostAbility = false;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Inventory")
 	class UInventoryActorComponent* InventoryComponent;

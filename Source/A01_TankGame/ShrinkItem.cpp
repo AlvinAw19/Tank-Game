@@ -16,9 +16,9 @@ UShrinkItem::UShrinkItem()
 void UShrinkItem::UseItem(AA01_TankGamePlayerPawn* Character)
 {
 	Super::UseItem(Character);
-	if (Character && Character->hasAbility == false)
+	if (Character && Character->hasShrinkAbility == false)
 	{
-		Character->hasAbility = true;
+		Character->hasShrinkAbility = true;
 		AffectedCharacter = Character;
 		AffectedCharacter->SetActorScale3D(FVector(0.5f, 0.5f, 0.5f));
 		
@@ -33,7 +33,7 @@ void UShrinkItem::UseItem(AA01_TankGamePlayerPawn* Character)
 void UShrinkItem::OnShrinkEnd()
 {
 	if(AffectedCharacter) {
-		AffectedCharacter->hasAbility = false;
+		AffectedCharacter->hasShrinkAbility = false;
 		AffectedCharacter->SetActorScale3D(FVector(1.f, 1.f, 1.f));
 		FVector AffectedCharacterLocation= AffectedCharacter->GetActorLocation();
 		// AffectedCharacterLocation.Z += 45;

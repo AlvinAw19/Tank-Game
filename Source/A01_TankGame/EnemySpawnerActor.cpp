@@ -20,8 +20,8 @@ void AEnemySpawnerActor::SpawnEnemy()
 	SpawnParameters));
 	if (NewEnemy) {
 		NewEnemy->Target = EnemyTarget;
-		UE_LOG(Spawner, Display, TEXT("Enemy Spawner: %s has been spawned at Location: %s"), *GetName(), *RandomSpawn.ToString());
 	}
+	UE_LOG(Spawner, Display, TEXT("Enemy Spawner: %s has been spawned at Location: %s"), *NewEnemy->GetName(), *NewEnemy->GetActorLocation().ToString());
 }
 
 // Sets default values
